@@ -189,6 +189,7 @@ mesa-vulkan-drivers
 net-tools
 netplan.io
 network-manager
+numlockx
 #nouveau-firmware
 openbox
 openssl

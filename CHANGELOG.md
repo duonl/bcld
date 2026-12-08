@@ -2,6 +2,9 @@
 
 ## 2026
 
+## December
+* `2026-12-08 05:08:13` : [OAC-1591] Added Numlockx
+
 ## November
 * `2026-11-10 03:52:11` : [OAC-1568] Enable BCLD mouse keys
     - New BCLD parameter: `bcld.afname.mouse_keys`

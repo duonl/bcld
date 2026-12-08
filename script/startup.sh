@@ -584,6 +584,8 @@ function init_app () {
 list_header "Configuring BCLD"
 
 ## Ubuntu 26 LTS requires custom images to manually start PipeWire components
+/usr/bin/killall pipewire wireplumber pipewire-pulse && list_item_pass "Killed existing PipeeWire processes!"
+
 ### PipeWire
 /usr/bin/dbus-run-session -- /usr/bin/pipewire &> "${BCLD_AUDIO_LOG}" &
 /usr/bin/sleep 1s && [[ -n "$(/usr/bin/pidof pipewire)" ]] && list_item_pass "Started PipeWire daemon!" || list_item_pass "Unable to start PipeWire daemon!"
@@ -674,6 +676,13 @@ else
 	# Use default config without BCLD_VERBOSE
 	list_item "BCLD_VERBOSE set to: ${BCLD_VERBOSE}"
 	/usr/bin/cp "${XT_DIR}/XTerm.black" "${HOME}/XTerm"
+fi
+
+#### Configure Numlockx
+if [ -x /usr/bin/numlockx ]; then
+    /usr/bin/numlockx on && list_item_pass 'Numlockx enabled!'
+else
+	list_item_fail 'Numlockx FAILED to start!'
 fi
 
 #### Configure BCLD Big Mouse
