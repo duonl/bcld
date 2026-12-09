@@ -97,9 +97,9 @@ log_first 'Checking keyboard settings...'
 # Bindings / Controls
 ## Configure Numlockx
 if [[ -x /usr/bin/numlockx ]]; then
-    /usr/bin/numlockx on && list_item_pass 'Numlockx enabled!'
+    /usr/bin/numlockx on && /usr/bin/echo 'Numlockx enabled!'
 else
-	list_item_fail 'Numlockx NOT FOUND!'
+	/usr/bin/echo 'Numlockx NOT FOUND!'
 fi
 
 ## Xkbmap for disabling TTY switching
