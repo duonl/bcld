@@ -3,6 +3,7 @@
 ## 2026
 
 ## December
+* `2026-12-14 12:02:21` : [OAC-1591] Kernel patch: `7.0.0-43` --> `7.0.0-48`
 * `2026-12-08 05:08:13` : [OAC-1591] Added Numlockx
 
 ## November
