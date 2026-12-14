@@ -80,7 +80,7 @@ SHUTDOWN_ALIAS='bcld.client.shutdown'
 VENDOR_ALIAS='bcld.afname.vendor'
 VERBOSE_ALIAS='bcld.afname.verbose'
 ZOOM_ALIAS='bcld.afname.zoom'
-DIACRITICS_ALIAS='bcld.afname.diacritics'
+DIACRITICS_ALIAS='bcld.afname.no_diacritics'
 
 ## AUDIO
 AUDIO_ALSA_PORT_ALIAS='bcld.audio.alsa_port'

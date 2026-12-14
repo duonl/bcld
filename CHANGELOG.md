@@ -2,6 +2,10 @@
 
 ## 2026
 
+## December
+* `2026-12-14 12:20:23` : [OAC-1582] Swapped diacritics feature to default:
+    - Setting it to `1` now disables the feature
+
 ## November
 * `2026-11-23 11:01:00` : [OAC-1582] New diacritics feature, enabling with new param to [bcld.cfg](./config/bcld/bcld.cfg)
     - New BCLD parameter: `bcld.afname.diacritics`

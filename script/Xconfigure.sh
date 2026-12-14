@@ -99,7 +99,7 @@ log_first 'Checking keyboard settings...'
 ## Xkbmap for disabling TTY switching
 ## Enabling diacritics on BCLD through BCLD parameter
 ## By default diacritics are disabled
-if [[ "${BCLD_DIACRITICS}" -eq 1 ]]; then
+if [[ "${BCLD_DIACRITICS}" -ne 1 ]]; then
     if /usr/bin/setxkbmap -layout us -variant intl -option srvrkeys:none \
         -types 'complete+bcld(ctrl)' \
         -symbols 'pc+us(intl)+inet(evdev)+srvrkeys(none)+bcld(redirect)'; then
