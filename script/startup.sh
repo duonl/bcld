@@ -584,7 +584,7 @@ function init_app () {
 list_header "Configuring BCLD"
 
 ## Ubuntu 26 LTS requires custom images to manually start PipeWire components
-/usr/bin/killall -q pipewire wireplumber pipewire-pulse && list_item_pass "Killed existing PipeeWire processes!"
+/usr/bin/killall -q pipewire wireplumber pipewire-pulse && list_item_pass "Killed existing PipeWire processes!"
 
 ### PipeWire
 /usr/bin/dbus-run-session -- /usr/bin/pipewire &> "${BCLD_AUDIO_LOG}" &
