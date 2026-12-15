@@ -149,9 +149,10 @@ function read_all_params() {
 	readparam "${BIG_MOUSE_PARAM}" "${BIG_MOUSE_ALIAS}"
 	readparam "${KB_MOUSE_PARAM}" "${KB_MOUSE_ALIAS}"
 	readparam "${LEFT_MOUSE_PARAM}" "${LEFT_MOUSE_ALIAS}"
+	readparam "${LOGGING_PARAM}" "${LOGGING_ALIAS}"
+	readparam "${NUMLOCK_PARAM}" "${NUMLOCK_ALIAS}"
 	readparam "${RESTART_PARAM}" "${RESTART_ALIAS}"
 	readparam "${SHUTDOWN_PARAM}" "${SHUTDOWN_ALIAS}"
-	readparam "${LOGGING_PARAM}" "${LOGGING_ALIAS}"
 	readparam "${VENDOR_PARAM}" "${VENDOR_ALIAS}"
 	readparam "${ZOOM_PARAM}" "${ZOOM_ALIAS}"
 
@@ -690,7 +691,6 @@ if [[ "${BCLD_BIG_MOUSE}" -eq 1 ]] && [[ -f "${HOME}/big-cursor.pcf.gz" ]]; then
 
 	list_item 'BCLD Big Mouse enabled!'
 fi
-
 
 ### Vendor Configurations
 if [[ "${BCLD_VENDOR}" == 'vendorless' ]]; then

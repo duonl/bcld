@@ -96,7 +96,7 @@ log_first 'Checking keyboard settings...'
 
 # Bindings / Controls
 ## Configure Numlockx
-if [[ -x /usr/bin/numlockx ]]; then
+if [[ -x /usr/bin/numlockx ]] && [[ "${BCLD_NUMLOCK}" -ne 0 ]]; then
     /usr/bin/numlockx on && /usr/bin/echo 'Numlockx enabled!'
 else
 	/usr/bin/echo 'Numlockx NOT FOUND!'
