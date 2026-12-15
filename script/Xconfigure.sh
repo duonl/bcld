@@ -94,10 +94,30 @@ log_header "Configuring X settings"
 
 log_first 'Checking keyboard settings...'
 
-# Bindings
+# Bindings / Controls
+## Configure Numlockx
+if [[ -x /usr/bin/numlockx ]] && [[ "${BCLD_NUMLOCK}" -ne 0 ]]; then
+    /usr/bin/numlockx on && /usr/bin/echo 'Numlockx enabled!'
+else
+	/usr/bin/echo 'Numlockx NOT FOUND!'
+fi
 
 ## Xkbmap for disabling TTY switching
-/usr/bin/setxkbmap -option srvrkeys:none
+## Enabling diacritics on BCLD through BCLD parameter
+## By default diacritics are disabled
+if [[ "${BCLD_DIACRITICS}" -ne 0 ]]; then
+    if /usr/bin/setxkbmap -layout us -variant intl -option srvrkeys:none \
+        -types 'complete+bcld(ctrl)' \
+        -symbols 'pc+us(intl)+inet(evdev)+srvrkeys(none)+bcld(redirect)'; then
+        log_item 'Diacritics enabled: us(intl) + BCLD redirects'
+    else
+        log_item 'Diacritics could not be enabled, falling back to default keymap!'
+        /usr/bin/setxkbmap -option srvrkeys:none
+    fi
+else
+    /usr/bin/setxkbmap -option srvrkeys:none
+fi
+
 
 ## Escaping
 if [[ "${BCLD_MODEL}" != 'debug' ]]; then
@@ -245,14 +265,26 @@ elif [[ -n "${BCLD_SCREENSAVER}" ]]; then
     BCLD_SS_TIMEOUT="0:${BCLD_SCREENSAVER}:00"
 
     /usr/bin/echo "BCLD_SCREENSAVER found!: ${BCLD_SS_TIMEOUT}"
-    /usr/bin/echo -e "\ntimeout: ${BCLD_SS_TIMEOUT}" >> "${SS_CONFIG}"
+
+    # Don't set timeout if already present, remove manually to override
+    if [[ "$(/usr/bin/grep -c 'timeout' "${SS_CONFIG}")" == 0 ]]; then
+        /usr/bin/echo -e "\ntimeout: ${BCLD_SS_TIMEOUT}" >> "${SS_CONFIG}"
+    else
+        /usr/bin/echo "xscreensaver timeout already set!"
+    fi
 
     # Start xscreensaver
     /usr/bin/xscreensaver &
 else
     # If there is no value, use the default
     /usr/bin/echo "BCLD_SCREENSAVER not found! Using default: ${DEFAULT_SS_TIMEOUT}"
-    /usr/bin/echo -e "\ntimeout: ${DEFAULT_SS_TIMEOUT}" >> "${SS_CONFIG}"
+
+    # Don't set timeout if already present, remove manually to override
+    if [[ "$(/usr/bin/grep -c 'timeout' "${SS_CONFIG}")" == 0 ]]; then
+        /usr/bin/echo -e "\ntimeout: ${DEFAULT_SS_TIMEOUT}" >> "${SS_CONFIG}"
+    else
+        /usr/bin/echo "xscreensaver timeout already set!"
+    fi
 
     # Start xscreensaver
     /usr/bin/xscreensaver &
