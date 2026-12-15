@@ -3,8 +3,12 @@
 ## 2026
 
 ## December
+* `2026-12-15 04:53:29` : [OAC-1591] Add new BCLD parameter: `bcld.afname.numlock`
+    - Numlockx enabled by default, set to `0` to disable
 * `2026-12-14 12:20:23` : [OAC-1582] Swapped diacritics feature to default:
     - Setting it to `1` now disables the feature
+* `2026-12-14 12:02:21` : [OAC-1591] Kernel patch: `7.0.0-43` --> `7.0.0-48`
+* `2026-12-08 05:08:13` : [OAC-1591] Added Numlockx
 
 ## November
 * `2026-11-23 11:01:00` : [OAC-1582] New diacritics feature, enabling with new param to [bcld.cfg](./config/bcld/bcld.cfg)

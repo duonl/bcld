@@ -149,9 +149,10 @@ function read_all_params() {
 	readparam "${BIG_MOUSE_PARAM}" "${BIG_MOUSE_ALIAS}"
 	readparam "${KB_MOUSE_PARAM}" "${KB_MOUSE_ALIAS}"
 	readparam "${LEFT_MOUSE_PARAM}" "${LEFT_MOUSE_ALIAS}"
+	readparam "${LOGGING_PARAM}" "${LOGGING_ALIAS}"
+	readparam "${NUMLOCK_PARAM}" "${NUMLOCK_ALIAS}"
 	readparam "${RESTART_PARAM}" "${RESTART_ALIAS}"
 	readparam "${SHUTDOWN_PARAM}" "${SHUTDOWN_ALIAS}"
-	readparam "${LOGGING_PARAM}" "${LOGGING_ALIAS}"
 	readparam "${VENDOR_PARAM}" "${VENDOR_ALIAS}"
 	readparam "${ZOOM_PARAM}" "${ZOOM_ALIAS}"
 	readparam "${DIACRITICS_PARAM}" "${DIACRITICS_ALIAS}"
@@ -585,6 +586,8 @@ function init_app () {
 list_header "Configuring BCLD"
 
 ## Ubuntu 26 LTS requires custom images to manually start PipeWire components
+/usr/bin/killall -q pipewire wireplumber pipewire-pulse && list_item_pass "Killed existing PipeWire processes!"
+
 ### PipeWire
 /usr/bin/dbus-run-session -- /usr/bin/pipewire &> "${BCLD_AUDIO_LOG}" &
 /usr/bin/sleep 1s && [[ -n "$(/usr/bin/pidof pipewire)" ]] && list_item_pass "Started PipeWire daemon!" || list_item_pass "Unable to start PipeWire daemon!"
@@ -689,7 +692,6 @@ if [[ "${BCLD_BIG_MOUSE}" -eq 1 ]] && [[ -f "${HOME}/big-cursor.pcf.gz" ]]; then
 
 	list_item 'BCLD Big Mouse enabled!'
 fi
-
 
 ### Vendor Configurations
 if [[ "${BCLD_VENDOR}" == 'vendorless' ]]; then

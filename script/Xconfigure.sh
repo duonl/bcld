@@ -94,7 +94,13 @@ log_header "Configuring X settings"
 
 log_first 'Checking keyboard settings...'
 
-# Bindings
+# Bindings / Controls
+## Configure Numlockx
+if [[ -x /usr/bin/numlockx ]] && [[ "${BCLD_NUMLOCK}" -ne 0 ]]; then
+    /usr/bin/numlockx on && /usr/bin/echo 'Numlockx enabled!'
+else
+	/usr/bin/echo 'Numlockx NOT FOUND!'
+fi
 
 ## Xkbmap for disabling TTY switching
 ## Enabling diacritics on BCLD through BCLD parameter
@@ -259,14 +265,26 @@ elif [[ -n "${BCLD_SCREENSAVER}" ]]; then
     BCLD_SS_TIMEOUT="0:${BCLD_SCREENSAVER}:00"
 
     /usr/bin/echo "BCLD_SCREENSAVER found!: ${BCLD_SS_TIMEOUT}"
-    /usr/bin/echo -e "\ntimeout: ${BCLD_SS_TIMEOUT}" >> "${SS_CONFIG}"
+
+    # Don't set timeout if already present, remove manually to override
+    if [[ "$(/usr/bin/grep -c 'timeout' "${SS_CONFIG}")" == 0 ]]; then
+        /usr/bin/echo -e "\ntimeout: ${BCLD_SS_TIMEOUT}" >> "${SS_CONFIG}"
+    else
+        /usr/bin/echo "xscreensaver timeout already set!"
+    fi
 
     # Start xscreensaver
     /usr/bin/xscreensaver &
 else
     # If there is no value, use the default
     /usr/bin/echo "BCLD_SCREENSAVER not found! Using default: ${DEFAULT_SS_TIMEOUT}"
-    /usr/bin/echo -e "\ntimeout: ${DEFAULT_SS_TIMEOUT}" >> "${SS_CONFIG}"
+
+    # Don't set timeout if already present, remove manually to override
+    if [[ "$(/usr/bin/grep -c 'timeout' "${SS_CONFIG}")" == 0 ]]; then
+        /usr/bin/echo -e "\ntimeout: ${DEFAULT_SS_TIMEOUT}" >> "${SS_CONFIG}"
+    else
+        /usr/bin/echo "xscreensaver timeout already set!"
+    fi
 
     # Start xscreensaver
     /usr/bin/xscreensaver &
