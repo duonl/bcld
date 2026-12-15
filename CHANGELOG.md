@@ -3,10 +3,16 @@
 ## 2026
 
 ## December
+* `2026-12-14 12:20:23` : [OAC-1582] Swapped diacritics feature to default:
+    - Setting it to `1` now disables the feature
 * `2026-12-14 12:02:21` : [OAC-1591] Kernel patch: `7.0.0-43` --> `7.0.0-48`
 * `2026-12-08 05:08:13` : [OAC-1591] Added Numlockx
 
 ## November
+* `2026-11-23 11:01:00` : [OAC-1582] New diacritics feature, enabling with new param to [bcld.cfg](./config/bcld/bcld.cfg)
+    - New BCLD parameter: `bcld.afname.diacritics`
+    - Set to '1' for us(intl) dead keys and Ctrl+, / Ctrl+Shift+& / Ctrl+Shift+? redirects
+    - New files: [.XCompose](./config/X11/xcompose/.XCompose), [xkb types](./config/X11/xkb/types/bcld), [xkb symbols](./config/X11/xkb/symbols/bcld)
 * `2026-11-10 03:52:11` : [OAC-1568] Enable BCLD mouse keys
     - New BCLD parameter: `bcld.afname.mouse_keys`
     - Set to '1' to enable mouse keys for Numpads
