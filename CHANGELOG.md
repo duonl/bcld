@@ -3,6 +3,7 @@
 ## 2026
 
 ## December
+* `2026-12-15 05:01:52` : [OAC-1582] Swapped diacritics feature to disable with `0`
 * `2026-12-15 04:53:29` : [OAC-1591] Add new BCLD parameter: `bcld.afname.numlock`
     - Numlockx enabled by default, set to `0` to disable
 * `2026-12-14 12:20:23` : [OAC-1582] Swapped diacritics feature to default:
