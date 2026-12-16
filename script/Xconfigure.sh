@@ -96,28 +96,28 @@ log_first 'Checking keyboard settings...'
 
 # Bindings / Controls
 ## Configure Numlockx
-if [[ -x /usr/bin/numlockx ]] && [[ "${BCLD_NUMLOCK}" -ne 0 ]]; then
-    /usr/bin/numlockx on && /usr/bin/echo 'Numlockx enabled!'
+if [[ -x /usr/bin/numlockx ]] && [[ "${BCLD_NUMLOCK}" != '0' ]]; then
+    /usr/bin/numlockx on && log_item 'BCLD Numlockx ENABLED!'
 else
-	/usr/bin/echo 'Numlockx NOT FOUND!'
+	log_item 'BCLD Numlockx DISABLED!'
 fi
 
 ## Xkbmap for disabling TTY switching
 ## Enabling diacritics on BCLD through BCLD parameter
 ## By default diacritics are disabled
-if [[ "${BCLD_DIACRITICS}" -ne 0 ]]; then
+if [[ "${BCLD_DIACRITICS}" != '0' ]]; then
     if /usr/bin/setxkbmap -layout us -variant intl -option srvrkeys:none \
         -types 'complete+bcld(ctrl)' \
         -symbols 'pc+us(intl)+inet(evdev)+srvrkeys(none)+bcld(redirect)'; then
-        log_item 'Diacritics enabled: us(intl) + BCLD redirects'
+        log_item 'BCLD diacritics ENABLED: us(intl) + BCLD redirects'
     else
-        log_item 'Diacritics could not be enabled, falling back to default keymap!'
+        log_item 'BCLD diacritics could not be enabled, falling back to default keymap!'
         /usr/bin/setxkbmap -option srvrkeys:none
     fi
 else
+    log_item 'BCLD diacritics DISABLED!'
     /usr/bin/setxkbmap -option srvrkeys:none
 fi
-
 
 ## Escaping
 if [[ "${BCLD_MODEL}" != 'debug' ]]; then
