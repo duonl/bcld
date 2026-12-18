@@ -572,7 +572,7 @@ function init_app () {
         else
             # If not TEST, launch the app normally but shutdown if it halts
             launch
-            /usr/sbin/poweroff
+            /usr/bin/sudo /usr/sbin/poweroff
         fi
 
     else
